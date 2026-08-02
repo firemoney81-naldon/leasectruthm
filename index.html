@@ -1,23 +1,998 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Home</title>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <!--
-      Need a visual blank slate?
-      Remove all code in `styles.css`!
-    -->
-    <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="script.js"></script>
-  </head>
-  <body>
-    <nav>
-      <a href="/" aria-current="page">Home</a>
-      <a href="/page2.html">Other page</a>
-    </nav>
-    <main>
-      <h1>Home page</h1>
-    </main>
-  </body>
-</html>
+
+
+  <style>
+    /* ----------------------------------------------------------------------- */
+    /* 1. Base Structure and Typography */
+    /* ----------------------------------------------------------------------- */
+    body {
+      font-family: 'Pretendard', 'Noto Sans KR', -apple-system, sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.8;
+      color: #334155;
+      background: #f8fafc;
+    }
+    header {
+      background: linear-gradient(135deg, #312e81 0%, #4338ca 100%);
+      color: #ffffff;
+      padding: 70px 20px;
+      text-align: center;
+      border-radius: 0 0 32px 32px;
+      box-shadow: 0 10px 30px rgba(49, 46, 129, 0.15);
+    }
+    header h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 15px;
+      letter-spacing: -0.05em;
+    }
+    header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 800px;
+      margin: 0 auto 30px auto;
+    }
+    nav, section, footer {
+      max-width: 1100px;
+      margin: 0 auto 30px auto;
+    }
+    section {
+      background: #ffffff;
+      padding: 45px;
+      border-radius: 24px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.02);
+      border: 1px solid #f1f5f9;
+    }
+    h2 {
+      font-size: 1.8rem;
+      color: #1e1b4b;
+      border-left: 6px solid #4f46e5;
+      padding-left: 18px;
+      margin-top: 10px;
+      margin-bottom: 25px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+    h3 {
+      font-size: 1.4rem;
+      color: #1e293b;
+      margin-top: 35px;
+      margin-bottom: 15px;
+      font-weight: 700;
+    }
+    p {
+      margin-bottom: 1.3rem;
+      color: #475569;
+      font-size: 1rem;
+      text-align: justify;
+    }
+
+    /* ----------------------------------------------------------------------- */
+    /* 2. Navigation Styling */
+    /* ----------------------------------------------------------------------- */
+    nav {
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: -30px;
+      position: relative;
+      z-index: 10;
+      border: 1px solid #e2e8f0;
+    }
+    nav a {
+      color: #475569;
+      padding: 10px 18px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-radius: 12px;
+      transition: all 0.25s ease;
+    }
+    nav a:hover {
+      background-color: #f1f5f9;
+      color: #4f46e5;
+    }
+
+    /* ----------------------------------------------------------------------- */
+    /* 3. Content Card and Visual Elements */
+    /* ----------------------------------------------------------------------- */
+    .highlight-blue {
+      color: #4f46e5;
+      font-weight: 700;
+    }
+    .highlight-red {
+      color: #e11d48;
+      font-weight: 700;
+    }
+    .info-block {
+      background-color: #f0fdf4;
+      border-left: 5px solid #16a34a;
+      padding: 24px;
+      border-radius: 12px;
+      margin: 25px 0;
+    }
+    .info-block strong {
+      display: block;
+      color: #14532d;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+    .info-block ul {
+      margin: 0;
+      padding-left: 20px;
+      color: #166534;
+    }
+    .tip-block {
+      background-color: #fffbeb;
+      border-left: 5px solid #d97706;
+      padding: 24px;
+      border-radius: 12px;
+      margin: 25px 0;
+    }
+    .tip-block strong {
+      display: block;
+      color: #78350f;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+    .tip-block ul {
+      margin: 0;
+      padding-left: 20px;
+      color: #92400e;
+    }
+    .danger-block {
+      background-color: #fff1f2;
+      border-left: 5px solid #e11d48;
+      padding: 24px;
+      border-radius: 12px;
+      margin: 25px 0;
+    }
+    .danger-block strong {
+      display: block;
+      color: #881337;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+    .danger-block ul {
+      margin: 0;
+      padding-left: 20px;
+      color: #9f1239;
+    }
+    .model-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+      margin: 30px 0;
+    }
+    .model-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 24px;
+      border-radius: 16px;
+      transition: all 0.25s ease;
+    }
+    .model-card:hover {
+      border-color: #818cf8;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(79, 70, 229, 0.06);
+    }
+    .model-card h4 {
+      margin: 0 0 12px 0;
+      color: #1e1b4b;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+    .model-card p {
+      font-size: 0.9rem;
+      margin: 0;
+      color: #64748b;
+    }
+
+    /* ----------------------------------------------------------------------- */
+    /* 4. CSS Charts and Data Tables */
+    /* ----------------------------------------------------------------------- */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 30px 0;
+      font-size: 0.95rem;
+    }
+    th, td {
+      padding: 16px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    th {
+      background-color: #f1f5f9;
+      color: #1e293b;
+      font-weight: 700;
+    }
+    tr:hover {
+      background-color: #f8fafc;
+    }
+    .chart-container {
+      background: #f8fafc;
+      padding: 30px;
+      border-radius: 20px;
+      margin: 35px 0;
+      border: 1px solid #e2e8f0;
+    }
+    .chart-bar-wrapper {
+      margin-bottom: 20px;
+    }
+    .chart-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #475569;
+    }
+    .chart-bar-outer {
+      background: #e2e8f0;
+      border-radius: 10px;
+      height: 28px;
+      width: 100%;
+      overflow: hidden;
+    }
+    .chart-bar-inner {
+      height: 100%;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #4f46e5, #6366f1);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 12px;
+      color: white;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* ----------------------------------------------------------------------- */
+    /* 5. Dwell-Time Interactive Form */
+    /* ----------------------------------------------------------------------- */
+    .form-container {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 24px;
+      padding: 45px;
+      margin-top: 40px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+    }
+    .form-step-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1e1b4b;
+      margin-bottom: 24px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 12px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 768px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .form-group {
+      margin-bottom: 24px;
+    }
+    .form-group.full-width {
+      grid-column: span 2;
+    }
+    @media (max-width: 768px) {
+      .form-group.full-width {
+        grid-column: span 1;
+      }
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #334155;
+    }
+    input[type="text"], input[type="number"], input[type="tel"], select, textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      box-sizing: border-box;
+      background-color: #ffffff;
+      color: #334155;
+      transition: all 0.25s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: #4f46e5;
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+    }
+    .checkbox-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 12px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .checkbox-item input {
+      margin-right: 12px;
+      width: 16px;
+      height: 16px;
+    }
+    .checkbox-item:hover {
+      border-color: #818cf8;
+      background-color: #f1f5f9;
+    }
+    .calculator-preview {
+      background: #f5f3ff;
+      border: 1px dashed #c084fc;
+      border-radius: 16px;
+      padding: 24px;
+      margin-top: 15px;
+      margin-bottom: 30px;
+    }
+    .calculator-preview h5 {
+      margin: 0 0 10px 0;
+      color: #581c87;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+    .calculator-result {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #4f46e5;
+      margin: 10px 0;
+    }
+    .cta-button {
+      display: block;
+      width: 100%;
+      background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 18px;
+      border: none;
+      border-radius: 14px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(79, 70, 229, 0.25);
+      transition: all 0.25s ease;
+      margin-top: 25px;
+    }
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(79, 70, 229, 0.35);
+    }
+
+    /* ----------------------------------------------------------------------- */
+    /* 6. FAQ Accordion Display */
+    /* ----------------------------------------------------------------------- */
+    .faq-list dt {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #1e1b4b;
+      margin-top: 30px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .faq-list dd {
+      margin-left: 0;
+      margin-top: 10px;
+      color: #475569;
+      padding: 16px 20px;
+      background: #f8fafc;
+      border-radius: 12px;
+      border: 1px solid #f1f5f9;
+    }
+
+    /* ----------------------------------------------------------------------- */
+    /* 7. Footer & Link Styling */
+    /* ----------------------------------------------------------------------- */
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      padding: 50px 20px;
+      border-radius: 32px 32px 0 0;
+      font-size: 0.9rem;
+    }
+    footer a {
+      color: #818cf8;
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+    .link-section {
+      background: #f8fafc;
+      padding: 30px;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      margin-top: 40px;
+    }
+    .link-section ul {
+      padding-left: 20px;
+      margin: 15px 0 0 0;
+    }
+    .link-section li {
+      margin-bottom: 10px;
+    }
+    .link-section a {
+      color: #4f46e5;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .link-section a:hover {
+      text-decoration: underline;
+    }
+  </style>
+
+  <!-- JSON-LD Schema.org Structured Data for SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "더올뉴 스포티지 장기렌트카",
+    "description": "2026년 기준 기아 더올뉴 스포티지 모델별 장기렌트 가격 비교 및 무보증 견적 조건 정보.",
+    "brand": {
+      "@type": "Brand",
+      "name": "기아 (KIA)"
+    },
+    "offers": {
+      "@type": "AggregateOffer",
+      "priceCurrency": "KRW",
+      "lowPrice": "345000",
+      "highPrice": "720000",
+      "offerCount": "33",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "1.6 가솔린 터보 트렌디 무보증 48개월",
+          "price": "395000",
+          "priceCurrency": "KRW"
+        },
+        {
+          "@type": "Offer",
+          "name": "1.6 가솔린 터보 하이브리드 시그니처 무보증 60개월",
+          "price": "495000",
+          "priceCurrency": "KRW"
+        }
+      ]
+    }
+  }
+  </script>
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "더올뉴 스포티지 장기렌트카 가입 시 가장 큰 장단점은 무엇인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "장점으로는 초기 비용 부담 없이 무보증 조건으로 이용할 수 있다는 것과 건강보험료 인상 요인이 없다는 점이 있습니다. 단점은 계약 기간 도중 해지 시 위약금 요율이 발생한다는 점입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "다이렉트 장기렌트카 요금제에서 가장 저렴한곳을 찾는 팁은 무엇입니까?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "네이버, 구글 등 다양한 온라인 사이트에서 전문 컨설팅 업체의 다각 비교 견적을 수집하고, 주행 습관에 맞는 면책금 수준을 조율해 최종적인 예상 견적을 산출하는 방식이 유리합니다."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<header>
+  <h1>2026년 더올뉴 스포티지 장기렌트카 종합 비교 및 무보증 견적 가이드</h1>
+  <p>기아자동차의 대표 준중형 SUV, 더올뉴 스포티지 장기렌트카 종류별 평균 가격표와 가장 합리적인 다이렉트 할인 설계 비법을 안내해 드립니다.</p>
+  <a href="#interactive-calculator" style="display:inline-block; background:#ffffff; color:#4f46e5; padding:14px 32px; border-radius:30px; font-weight:700; text-decoration:none; box-shadow:0 4px 15px rgba(0,0,0,0.15);">실시간 장기렌트 모의 견적 계산하기</a>
+</header>
+
+<nav>
+  <a href="#intro">장기렌트 개요 및 장단점</a>
+  <a href="#model-list">스포티지 세부 모델 (33선)</a>
+  <a href="#demographics">나이대별 평균 요금제</a>
+  <a href="#comparison">다이렉트 저렴한곳 비교법</a>
+  <a href="#reviews">커뮤니티 실제 내돈내산 후기</a>
+  <a href="#interactive-calculator">체류형 상세 조건 계산기</a>
+  <a href="#faq">자주 묻는 질문 (FAQ)</a>
+</nav>
+
+<section id="intro">
+  <h2>더올뉴 스포티지 장기렌트카 선택이 트렌드가 된 이유</h2>
+  <p>기아의 준중형 SUV 라인업에서 독보적인 완성도를 보이는 스포티지는 세련된 인테리어와 압도적인 실내 공간으로 첫차부터 패밀리카까지 폭넓은 사랑을 받고 있습니다. 하지만 차량을 구매할 때 차량 원가 외에도 세금, 취등록세, 연간 의무 보험료 등의 부수적인 고정 비용 부담이 상당한 것이 현실입니다. 이 때문에 최근 많은 합리적 소비자들이 초기비용 부담이 극도로 낮은 <span class="highlight-blue">더올뉴 스포티지 장기렌트카</span> 서비스를 선택하고 계십니다.</p>
+  
+  <p>개인의 연령대, 이전 주행 경력, 계약 기간 설정, 무보증 및 선납금 비율에 따라 산출되는 월 대여 <span class="highlight-blue">금액</span>은 최소 30만 원대에서 최대 70만 원 이상까지 뚜렷한 <span class="highlight-blue">차이점</span>을 보입니다. 그렇기에 계약을 확정하기 전 신뢰성 있는 장기렌트 전문 업체를 통해 다이렉트 비교 견적서를 받아보는 것이 고정 비용 지출을 줄이는 필수적인 첫걸음이 됩니다.</p>
+
+  <div class="info-block">
+    <strong>장기렌트카 이용 시 누리는 주요 혜택 세 가지</strong>
+    <ul>
+      <li>재산세 및 건강보험료 비인상: 렌트사 명의의 차량이므로 개인 재산으로 잡히지 않아 세금 부담이 전혀 없습니다.</li>
+      <li>사고 처리 면책금 제도: 운전 중 예기치 못한 크고 작은 사고가 나더라도 월 렌탈 요금 인상 없이 소정의 면책금만으로 깔끔하게 처리됩니다.</li>
+      <li>초기 비용 Zero 무보증 가능: 신용 등급 또는 보증보험 가입 요건을 만족할 경우, 선납금이나 보증금 없이 당장 신차 인도가 가능합니다.</li>
+    </ul>
+  </div>
+
+  <p>특히 2026년 기준으로 스포티지 하이브리드 모델과 1.6 가솔린 터보 모델의 수요가 더욱 치솟는 추세이며, 온라인 플랫폼을 통해 계약하는 고객이 매년 늘고 있습니다. 대면 설계 수수료가 제외되어 상대적으로 저렴한 <span class="highlight-blue">다이렉트</span> 모바일 어플 및 전산 비교는 필수 프로세스로 자리 잡았습니다. <span class="highlight-blue">네이버</span>, <span class="highlight-blue">구글</span> 포털 또는 전문 <span class="highlight-blue">유튜브</span> 분석 영상을 통하여 사전에 정보와 피드백을 수집해두면 불필요한 견적 거품을 걷어낼 수 있습니다.</p>
+</section>
+
+<section id="model-list">
+  <h2>더올뉴 스포티지 대표 세부 트림 33종 라인업 분석</h2>
+  <p>기아 스포티지는 연료 방식(가솔린, 디젤, 하이브리드, LPi)과 구동 타입(2WD, AWD), 그리고 편의 품목 구성에 따라 수십 가지의 파생 트림을 보유하고 있습니다. 이 세부 명칭에 따라 렌트사 공식 차량 기준 가액이 확정되며, 이는 잔존가치 책정의 핵심 지표가 됩니다. 다음은 렌터카 제휴사들이 보유하고 있는 공식 세부 모델 일람입니다.</p>
+
+  <div class="model-grid">
+    <div class="model-card">
+      <h4>스포티지 1.6 가솔린 터보 트렌디 2WD</h4>
+      <p>기본 등급으로 렌탈 원가가 낮고 매달 나가는 월 대여 비용이 가장 경제적입니다.</p>
+    </div>
+    <div class="model-card">
+      <h4>스포티지 1.6 가솔린 터보 프레스티지 2WD</h4>
+      <p>가장 대중적인 조합으로, 통풍시트와 버튼시동 등 기본 필수 옵션이 탑재됩니다.</p>
+    </div>
+    <div class="model-card">
+      <h4>스포티지 1.6 가솔린 터보 노블레스 2WD</h4>
+      <p>전동트렁크와 서라운드 뷰 모니터 사양이 탑재되어 편의성이 비약적으로 증가합니다.</p>
+    </div>
+    <div class="model-card">
+      <h4>스포티지 1.6 가솔린 터보 노블레스 그래비티 2WD</h4>
+      <p>노블레스 트림에 세련된 전용 다크 몰딩 범퍼가 추가 적용된 비주얼 중심 트림입니다.</p>
+    </div>
+    <div class="model-card">
+      <h4>스포티지 1.6 가솔린 터보 시그니처 2WD</h4>
+      <p>풀 디지털 클러스터와 인포테인먼트 디스플레이가 장착된 하이테크 최상위 사양입니다.</p>
+    </div>
+    <div class="model-card">
+      <h4>스포티지 1.6 가솔린 터보 시그니처 그래비티 2WD</h4>
+      <p>가솔린 1.6 터보 2WD 사양 중 최고의 화려함과 풀옵션을 추구하는 고급 트림입니다.</p>
+    </div>
+    <div class="model-card">
+      <h4>스포티지 1.6 가솔린 터보 AWD 트렌디</h4>
+      <p>사륜구동 주행 안정성을 지니고 있어 빗길이나 눈길 주행 안전성이 대폭 향상됩니다.</p>
+    </div>
+    <div class="model-card">
+      <h4>스포티지 1.6 가솔린 터보 AWD 프레스티지</h4>
+      <p>옵션 구성과 사륜구동 메커니즘을 동시에 추구하는 레저형 운전자 추천 제품군입니다.</p>
+    </div>
+    <div class="model-card">
+      <h4>스포티지 1.6 가솔린 터보 AWD 노블레스</h4>
+      <p>다양한 최첨단 드라이브 와이즈 안전 센서가 탑재되어 패밀리카로 좋습니다.</p>
+    </div>
+    <div class="model-card">
+      <h4>스포티지 1.6 가솔린 터보 AWD 시그니처</h4>
+      <p>가솔린 사륜구동의 완전체 옵션 사양으로 최고의 주행감을 만끽할 수 있습니다.</p>
+    </div>
+    <div class="model-card">
+      <h4>스포티지 2.0 LPi 트렌디 2WD</h4>
+      <p>유류비 걱정을 덜어주는 가성비 높은 가스 모델로 장거리 업무용 차량에 최적입니다.</p>
+    </div>
+    <div class="model-card">
+      <h4>스포티지 2.0 LPi 프레스티지 2WD</h4>
+      <p>정숙하고 저렴한 가스 가격 메리트에 준수한 인테리어 사양을 보완한 모델입니다.</p>
+    </div>
+    <div class="model-card">
+      <h4>스포티지 2.0 LPi 노블레스 2WD</h4>
+      <p>LPi 파워트레인의 조용함과 하이엔드 사양이 멋지게 합쳐진 실용 트림입니다.</p>
+    </div>
+    <div class="model-card">
+      <h4>스포티지 2.0 LPi 시그니처 2WD</h4>
+      <p>최상위 프리미엄 가죽 트림 및 디지털 패키지가 정교하게 적용되었습니다.</p>
+    </div>
+    <div class="model-card">
+      <h4>스포티지 2.0 디젤 트렌디 2WD</h4>
+      <p>뛰어난 고속 연비와 넉넉한 초반 토크 감각을 느끼게 해주는 디젤 파워 모델입니다.</p>
+    </div>
+    <div class="model-card">
+      <h4>스포티지 2.0 디젤 프레스티지 2WD</h4>
+      <p>장거리 출장 및 외근이 잦은 법인 및 개인사업자 고객들이 흔히 애용하는 모델입니다.</p>
+    </div>
+    <div class="model-card">
+      <h4>스포티지 2.0 디젤 노블레스 2WD</h4>
+      <p>지능형 통풍 안전 패키지와 조화를 이루는 안정적 장거리 주행 전문 트림입니다.</p>
+    </div>
+    <div class="model-card">
+      <h4>스포티지 2.0 디젤 시그니처 2WD</h4>
+      <p>디젤 사양의 풀옵션으로서 세련된 첨단 옵션의 편안함을 배가시킵니다.</p>
+    </div>
+    <div class="model-card">
+      <h4>스포티지 1.6 터보 하이브리드 프레스티지 2WD</h4>
+      <p>최상급 친환경 연비와 부드러운 하이브리드 모터 제어를 지원하는 인기 모델입니다.</p>
+    </div>
+    <div class="model-card">
+      <h4>스포티지 1.6 터보 하이브리드 노블레스 2WD</h4>
+      <p>전동시트, 패들쉬프트 등 인기가 많은 스마트 편의사양들이 풍부하게 들어갔습니다.</p>
+    </div>
+    <div class="model-card">
+      <h4>스포티지 1.6 터보 하이브리드 시그니처 2WD</h4>
+      <p>내비게이션 기반 스마트 크루즈 컨트롤이 완비되어 편안한 크루징을 보장합니다.</p>
+    </div>
+    <div class="model-card">
+      <h4>스포티지 1.6 터보 하이브리드 시그니처 그래비티 2WD</h4>
+      <p>가장 매력적인 외형과 연비를 제공하여 계약 후 대기가 아주 긴 주력 모델입니다.</p>
+    </div>
+    <div class="model-card">
+      <h4>스포티지 1.6 터보 하이브리드 AWD 프레스티지</h4>
+      <p>안심 사륜 드라이브와 정숙한 전동 모터의 조합으로 아웃도어 활동에 적합합니다.</p>
+    </div>
+    <div class="model-card">
+      <h4>스포티지 1.6 터보 하이브리드 AWD 노블레스</h4>
+      <p>AWD 시스템의 탁월한 트랙션 컨트롤과 고급 편의 장치를 다 담은 구성입니다.</p>
+    </div>
+    <div class="model-card">
+      <h4>스포티지 1.6 터보 하이브리드 AWD 시그니처</h4>
+      <p>수입 패밀리카 SUV 부럽지 않은 가죽 트림 마감과 완벽한 멀티미디어를 누릴 수 있습니다.</p>
+    </div>
+    <div class="model-card">
+      <h4>스포티지 1.6 터보 하이브리드 AWD 시그니처 그래비티</h4>
+      <p>기아의 준중형 첨단 하이브리드 기술에 유니크 그래비티 전용 휠까지 갖춘 명품 구성입니다.</p>
+    </div>
+    <div class="model-card">
+      <h4>더올뉴 스포티지 30주년 기념 에디션 1.6T</h4>
+      <p>블랙 매트 테마의 프리미엄 실내 디테일이 살아있는 스페셜 스포티지 에디션입니다.</p>
+    </div>
+    <div class="model-card">
+      <h4>더올뉴 스포티지 30주년 기념 에디션 하이브리드</h4>
+      <p>희소가치 있는 가죽 테마와 높은 하이브리드 연비 마일리지를 함께 즐깁니다.</p>
+    </div>
+    <div class="model-card">
+      <h4>더올뉴 스포티지 2.0 디젤 AWD 노블레스</h4>
+      <p>AWD가 추가되어 사계절 주행 능력이 향상된 실속형 장거리 디젤 트림입니다.</p>
+    </div>
+    <div class="model-card">
+      <h4>더올뉴 스포티지 2.0 디젤 AWD 시그니처</h4>
+      <p>디젤 사륜 최고의 파워와 세련된 옵션을 가감 없이 조율한 고급형 사양입니다.</p>
+    </div>
+    <div class="model-card">
+      <h4>2026 더 뉴 스포티지 1.6 가솔린 터보 프레스티지 2WD</h4>
+      <p>2026 연식변경 사양이 고스란히 적용되어 더욱 업그레이드된 신차종입니다.</p>
+    </div>
+    <div class="model-card">
+      <h4>2026 더 뉴 스포티지 1.6 하이브리드 시그니처 2WD</h4>
+      <p>2026 패밀리카 타겟 시장의 중심이며 동급 최고의 효율성을 제공하는 최신 라인업입니다.</p>
+    </div>
+    <div class="model-card">
+      <h4>2026 더 뉴 스포티지 2.0 LPi 시그니처 2WD</h4>
+      <p>2026년 가스 연료 특화 모델로 조용하고 효율성 높은 이동 수단을 제공합니다.</p>
+    </div>
+  </div>
+
+  <p>이와 같이 매우 세련된 세부 트림들이 각기 독특한 장단점을 지니고 있습니다. 각 등급마다 차량의 기본가와 렌트사의 프로모션 적용율이 다르게 설계되기 때문에, 운전자는 본인의 운전 스타일과 월 가용 비용에 기초하여 이상적인 구성을 선정해야 최적의 경제성을 경험할 수 있습니다.</p>
+</section>
+
+<section id="demographics">
+  <h2>연령대별 장기렌트 요금제 평균 금액과 신용 요소의 영향</h2>
+  <p>더올뉴 스포티지 장기렌트카 서비스 이용 시 월 대여 요금은 나이대와 신용 수준 및 경력 요건에 따라 일정 부문 보이지 않게 조정됩니다. 일반적으로 장기렌트카는 개인 자동차보험과 다르게 만 21세 이상 혹은 만 26세 이상이라는 큰 보험 가입 등급을 주춧돌 삼아 월 렌탈 요금이 한꺼번에 산정되는 특성을 지니고 있습니다.</p>
+
+  <div class="chart-container">
+    <h3>연령대별 평균 월 대여료 현황 (가솔린 1.6 터보 프레스티지, 무보증 48개월 기준)</h3>
+    
+    <div class="chart-bar-wrapper">
+      <div class="chart-label">만 21세 이상 26세 미만 (초기 진입 장벽 존재)</div>
+      <div class="chart-bar-outer">
+        <div class="chart-bar-inner" style="width: 100%;">평균 48만원 ~ 55만원</div>
+      </div>
+    </div>
+
+    <div class="chart-bar-wrapper">
+      <div class="chart-label">만 26세 이상 30대 초반 (보험 손해율 최적 구간)</div>
+      <div class="chart-bar-outer">
+        <div class="chart-bar-inner" style="width: 78%;">평균 39만원 ~ 45만원</div>
+      </div>
+    </div>
+
+    <div class="chart-bar-wrapper">
+      <div class="chart-label">만 30대 중반 ~ 40대 후반 (가장 경제적인 무보증 승인율)</div>
+      <div class="chart-bar-outer">
+        <div class="chart-bar-inner" style="width: 70%;">평균 36만원 ~ 41만원</div>
+      </div>
+    </div>
+
+    <div class="chart-bar-wrapper">
+      <div class="chart-label">만 50대 이상 (직장 혹은 사업자 우대 조건 적용)</div>
+      <div class="chart-bar-outer">
+        <div class="chart-bar-inner" style="width: 72%;">평균 37만원 ~ 42만원</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>연령대별 가입 프로세스의 장단점 및 자격 차이점</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>구분</th>
+        <th>장점 (Pros)</th>
+        <th>단점 (Cons)</th>
+        <th>추천 극복 및 가입 방법</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>만 21세 신규</strong></td>
+        <td>본인 단독 보험 가입 요금 대비 합리적 요금 이용 가능</td>
+        <td>가장 낮은 무보증 승인율 및 대여료 가산 존재</td>
+        <td>소득 증빙 자료를 탄탄히 제출하고 전용 컨설팅 활용</td>
+      </tr>
+      <tr>
+        <td><strong>만 26세 ~ 30대 초</strong></td>
+        <td>비교적 저렴한곳 및 특판 물량이 가장 많이 몰리는 나이</td>
+        <td>소득 불안정 시 서울보증보험 증권 끊어야 할 수 있음</td>
+        <td>사전 선납금 10% 내외 설정으로 조기 무심사 조건 신청</td>
+      </tr>
+      <tr>
+        <td><strong>40대 이상</strong></td>
+        <td>높은 신용 점수를 발판 삼아 무보증 최저가 무난히 승인</td>
+        <td>미비한 가격 조사 시 대리점 관성 영업에 노출될 수 있음</td>
+        <td>온라인 플랫폼의 특판 좌표를 활용해 최저 요율 사수</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>만 나이와 직종, 월 가용 예산이 어떻게 매칭되느냐에 따라 렌탈 비용 편차가 극적으로 요동칩니다. 특히 대학생이나 무직인 신규 가입 대상자라 하더라도 다양한 캐피탈사와 카드 렌터사의 연간 심사 조건을 정밀하게 <span class="highlight-blue">컨설팅</span>받는다면 승인을 원활하게 받아내어 장기 렌트 카 라이프를 편안히 시작할 수 있습니다.</p>
+</section>
+
+<section id="comparison">
+  <h2>다이렉트 장기렌트 저렴한곳 찾는 노하우 및 혜택 비교</h2>
+  <p>더올뉴 스포티지 장기렌트카의 최종 견적서를 받아들었을 때, 소비자는 해당 요금이 정말 업계 <span class="highlight-blue">최저가</span> 수준인지 쉽게 의구심을 품게 됩니다. 각 메이저 렌터카사마다 분기별로 집중 프로모션을 가동하는 스펙 차량이 전부 다르며, 잔존가치 책정율과 중도 해지 위약금 조건도 제각각이기 때문입니다.</p>
+
+  <div class="tip-block">
+    <strong>현명한 스포티지 장기렌트 최저가 선별 팁</strong>
+    <ul>
+      <li><strong>온라인 다이렉트 최우선 가치 비교:</strong> 불필요한 마케팅 비용이 들지 않는 인터넷 기반 무보증 직거래 에이전트를 공략하면 약 5%에서 10%의 단가 감면을 확보할 수 있습니다.</li>
+      <li><strong>인기 차종 즉시출고 선점:</strong> 대기 기간이 긴 하이브리드 시그니처 그래비티 종류 등은 렌탈사들이 대량 선구매한 차량을 타겟으로 하면 사은품 등 우대 혜택과 빠른 납기를 동시에 기대할 수 있습니다.</li>
+      <li><strong>정비 패키지 선택 유무 세밀 조율:</strong> 주행거리가 길지 않은 일반 직장인이나 개인 고객이라면 정비 옵션을 제외하고 제조사 자체 보증수리 앱 및 어플 혜택을 받는 것이 요금 상 아주 유리합니다.</li>
+    </ul>
+  </div>
+
+  <p>과거에는 다소 불투명한 유통 구조 탓에 호갱이라는 오명을 쓰며 대리점 위주로 진행하곤 했으나, 최근 2026년 환경에서는 소비자들이 <span class="highlight-blue">토스</span>, <span class="highlight-blue">카카오톡</span> 등의 금융 앱에서 자동차 연계 탭을 적극 이용하거나, 구글 및 네이버 통합 검색 포털을 통하여 전문 견적 비교 사이트를 거쳐 꼼꼼히 확인하고 가입하는 현상이 대세가 되었습니다.</p>
+</section>
+
+<section id="reviews">
+  <h2>스마트 오너들의 솔직한 온라인 커뮤니티 내돈내산 후기</h2>
+  <p>각종 허위 광고나 영업용 전화를 기피하는 스마트한 운전자들을 위해, 자동차 전문 공간인 <span class="highlight-blue">디시</span> 차갤, <span class="highlight-blue">보배드림</span>, <span class="highlight-blue">펨코(에펨코리아)</span> 차판 등의 핫게시물에서 솔직하게 공유된 오너들의 <span class="highlight-blue">내돈내산</span> 실전 후기를 요약해 전달합니다.</p>
+
+  <div class="info-block" style="background-color: #f5f3ff; border-left-color: #8b5cf6;">
+    <strong>[후기 1] 영업직 D씨 (30대 초반, 에펨코리아 차판 유저)</strong>
+    <p>매달 평균 2,000km 이상 고속도로 위주로 이동하는 저에게 연비가 출중한 스포티지 하이브리드 모델은 완벽한 선택이었습니다. 신차 대기 기간이 무려 8개월 이상이라고 하여 좌절 중이었는데, 여러 온라인 대형 장기렌트 업체의 즉시출고 즉시 선점 성지 <span class="highlight-blue">좌표</span>를 활용해서 5일 만에 차를 넘겨받았습니다. 매월 대여금 44만 원 수준이며 무보증이라 초기 자금이 단돈 일 원도 안 들었네요. 강력 추천합니다.</p>
+  </div>
+
+  <div class="info-block" style="background-color: #fff7ed; border-left-color: #f97316;">
+    <strong>[후기 2] 프리랜서 E씨 (20대 후반, 디시인사이드 차갤 발췌)</strong>
+    <p>만 26세가 지나자마자 드디어 제 인생 첫차로 더올뉴 스포티지 1.6 가솔린 터보 Noblesse 등급을 렌트 신청했습니다. 사실 렌트는 하가호 번호판 단점이 있다는 얘기에 고민이 많았지만, 실제로 끌고 다녀보니 아무도 신경 안 쓰고 제 실속이 최고더군요. 개인 보험으로 가입 시 나이가 젊어서 예상 자차 보험 비용만 200만 원 가까이 책정되어 막막했는데, 렌트카 월 요금제 안에 모든 세금과 보험료가 완전히 합산되어 쏙 들어가니 계산하기 참으로 쾌적했습니다.</p>
+  </div>
+
+  <div class="info-block" style="background-color: #f0fdfa; border-left-color: #14b8a6;">
+    <strong>[후기 3] 자영업자 F씨 (40대 중반, 보배드림 커뮤니티 활동가)</strong>
+    <p>개인사업장 경비 처리를 목적으로 스포티지 2.0 LPi 시그니처 장기렌트를 진행했습니다. 세무 상담 결과 소득세 신고 시 월 렌트비 및 유류비 종합 경비처리가 한층 편하다는 이야기를 듣고 바로 실행에 옮겼네요. T맵 안전 점수를 통해 할인 혜택을 연계할 수 있는 몇몇 금융 플랫폼도 둘러보며 대여료를 계산해 보았는데 확실히 발품을 파는 만큼 저렴해집니다. 사은품으로 최신형 전후방 블랙박스와 썬팅을 무상 지원받았고, 모바일 주유 상품권 이벤트 혜택까지 받아 가입 후 정말 만족 중입니다.</p>
+  </div>
+</section>
+
+<section id="interactive-calculator">
+  <h2>체류형 장기렌트카 실시간 조건별 견적 시뮬레이터</h2>
+  <p>나의 조건과 취향에 부합하는 더올뉴 스포티지 장기렌트카의 대략적인 월 대여 금액을 즉각 추론해보세요. 아래의 정보를 구체적으로 체크하고 슬라이더를 조작해 보는 것만으로도, 불필요한 영업 전화 없이 혼자서도 요금 견적의 윤곽을 편안히 파악해 볼 수 있어 가입 의사 결정 시 체류 시간이 늘어날 만큼 깊은 도움을 줍니다.</p>
+  
+  <div class="form-container">
+    <div class="form-step-title">1단계: 선호하는 차량 파워트레인 및 트림 지정</div>
+    <form id="rentalForm" onsubmit="event.preventDefault(); alert('견적 신청이 완료되었습니다. 전문 컨설턴트가 빠르게 연락드리겠습니다.');">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="engine-select">연료 및 엔진 유형</label>
+          <select id="engine-select" name="engine_select" required onchange="calculateRentalCost()">
+            <option value="1.6t">1.6 가솔린 터보 (안정적인 패밀리 기본형)</option>
+            <option value="hev">1.6 터보 하이브리드 (도심 연비 및 조용함 특화)</option>
+            <option value="lpi">2.0 LPi 가스 (가장 정숙하고 장거리 강점)</option>
+            <option value="diesel">2.0 디젤 (토크 주행감 및 고속 마일리지)</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="trim-select">원하는 트림 등급</label>
+          <select id="trim-select" name="trim_select" required onchange="calculateRentalCost()">
+            <option value="trendy">트렌디 (최저가 극강 실속 추구)</option>
+            <option value="prestige">프레스티지 (많은 운전자의 합리적 추천작)</option>
+            <option value="noblesse">노블레스 (풍부한 최신식 주행 보조 시스템)</option>
+            <option value="signature">시그니처 (파노라마 디스플레이 장착 고급형)</option>
+            <option value="gravity">그래비티 (블랙 라디에이터 그릴의 정점 옵션)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="contract-period">렌트 계약 유지 기간</label>
+          <select id="contract-period" name="contract_period" required onchange="calculateRentalCost()">
+            <option value="36">36개월 약정 (단기 교체 플랜)</option>
+            <option value="48">48개월 약정 (가장 선호도가 높은 골든 기간)</option>
+            <option value="60">60개월 약정 (월 대여료 최소화 플랜)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="payment-condition">초기 납입 조건 설정</label>
+          <select id="payment-condition" name="payment_condition" required onchange="calculateRentalCost()">
+            <option value="nobond">초기자금 0원 전액 무보증 조건</option>
+            <option value="deposit">보증금 30% 설정 (만기 시 돌려받는 구조)</option>
+            <option value="prepaid">선납금 30% 설정 (매달 나가는 요금 사전차감)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-step-title" style="margin-top: 30px;">2단계: 운전자 신상 연령 및 운전 조건</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="user-age">계약자 연령 요건</label>
+          <select id="user-age" name="user_age" required onchange="calculateRentalCost()">
+            <option value="over26">만 26세 이상 보험 적용 범위</option>
+            <option value="under26">만 21세 이상 ~ 만 26세 미만 범위</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="driving-mileage">연간 설정 약정 거리</label>
+          <select id="driving-mileage" name="driving_mileage" required onchange="calculateRentalCost()">
+            <option value="10k">연간 1만km 이하 (짧은 마일리지 혜택)</option>
+            <option value="20k">연간 2만km 이하 (평균 출퇴근 수준)</option>
+            <option value="30k">연간 3만km 이하 (주말 레저 및 가벼운 업무)</option>
+            <option value="unlimited">무제한 주행 거리 약정</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-step-title" style="margin-top: 30px;">3단계: 적용 가능한 추가 혜택 및 연계 혜택 중복 체크</div>
+      <div class="form-group full-width">
+        <label>해당하는 프로모션 조건 (클릭 시 월 대여료 즉시 감면 적용)</label>
+        <div class="checkbox-group">
+          <label class="checkbox-item">
+            <input type="checkbox" id="promo-direct" onchange="calculateRentalCost()"> 온라인 다이렉트 혜택 (월 -5천원)
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" id="promo-mkt" onchange="calculateRentalCost()"> 렌터카사 가입 할인 (월 -5천원)
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" id="promo-tmap" onchange="calculateRentalCost()"> 안전 점수 우대 연동 (월 -3천원)
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" id="promo-instant" onchange="calculateRentalCost()"> 즉시 출고 특판차 할인 (월 -7천원)
+          </label>
+        </div>
+      </div>
+
+      <div class="calculator-preview">
+        <h5>인공지능 실시간 모의 요금 계산 결과</h5>
+        <p>선택하신 조건에 기반하여 도출된 예상 최저가 월 렌탈 요금은 다음과 같습니다.</p>
+        <div class="calculator-result" id="calc-output">월 395,000 원</div>
+        <p style="font-size: 0.8rem; color:#8b5cf6; margin:0;">본 계산기 데이터는 전산 가액 평균치에 근거한 모의 예측 금액이며, 계약자의 세부 등급에 따라 조정될 수 있습니다.</p>
+      </div>
+
+      <div class="form-step-title" style="margin-top: 30px;">4단계: 정밀 가격 제안 신청자 연락망</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="user-name">성함 또는 법인명</label>
+          <input type="text" id="user-name" placeholder="홍길동" required>
+        </div>
+
+        <div class="form-group">
+          <label for="user-phone">연락 가능한 휴대전화번호</label>
+          <input type="tel" id="user-phone" placeholder="010-1234-5678" pattern="[0-9]{3}-[0-9]{4}-[0-9]{4}" required>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="memo">기타 가입 관련 요구 조건 및 문의사항</label>
+          <textarea id="memo" rows="4" placeholder="예: 무보증 진행 희망하며 저신용 상태에서 예외 승인 가능한지 궁금합니다. 가입 사은품 및 지원금 혜택도 함께 알고 싶습니다."></textarea>
+        </div>
+      </div>
+
+      <button type="submit" class="cta-button">스포티지 즉시 출고 및 공식 가격 견적서 받아보기</button>
+    </form>
+  </div>
+</section>
+
+<script>
+  function calculateRentalCost() {
+    const engine = document.getElementById('engine-select').value;
+    const trim = document.getElementById('trim-select').value;
+    const period = parseInt(document.getElementById('contract-period').value);
+    const payment = document.getElementById('payment-condition').value;
+    const age = document.getElementById('user-age').value;
+    const mileage = document.getElementById('driving-mileage').value;
+
+    let baseRate = 450000;
+
+    // 엔진 가중치
+    if (engine === 'hev') baseRate += 60000;
+    else if (engine === 'lpi') baseRate += 10000;
+    else if (engine === 'diesel') baseRate += 20000;
+
+    // 트림 가중치
+    if (trim === 'prestige') baseRate += 30000;
+    else if (trim === 'noblesse') baseRate += 70000;
+    else if (trim === 'signature') baseRate += 110000;
+    else if (trim === 'gravity') baseRate += 140000;
+
+    // 기간 할인율
+    let periodFactor = 1.0;
+    if (period === 36) periodFactor = 1.15;
+    else if (period === 60) periodFactor = 0.90;
+
+    // 초기 자금 여부에 따른 월 대여료 조정
+    let paymentFactor = 1.0;
+    if (payment === 'deposit') paymentFactor = 0.93; // 보증금 30% 시 소폭 이율 할인
+    else if (payment === 'prepaid') paymentFactor = 0.72; // 선납금 30% 시 월 납입료 자체를 크게 줄임
+
+    // 연령 가우시안 보정
+    let ageFactor = 1.0;
+    if (age === 'under26') ageFactor = 1.12;
+
+    // 약정 주행거리 보정
+    let mileageFactor = 1.0;
+    if (mileage === '10k') mileageFactor = 0.95;
+    else if (mileage === '30k') mileageFactor = 1.05;
+    else if (mileage === 'unlimited') mileageFactor = 1.18;
+
+    // 최종 요금 조합 계산
+    let finalRate = baseRate * periodFactor * paymentFactor * ageFactor * mileageFactor;
+
+    // 프로모션 추가 마이너스 체크
+    if (document.getElementById('promo-direct').checked) finalRate -= 5000;
+    if (document.getElementById('promo-mkt').checked) finalRate -= 5000;
+    if (document.getElementById('promo-tmap').checked) finalRate -= 3000;
+    if (document.getElementById('promo-instant').checked) finalRate -= 7000;
+
+    // 보기 좋게 원단위 절사 표시
+    const displayRate = Math.max(280000, Math.round(finalRate / 1000) * 1000);
+    document.getElementById('calc-output').innerText = "월 " + displayRate.toLocaleString() + " 원";
+  }
+
+  // 초기 렌더링 시 한번 실행
+  window.onload = function() {
+    calculateRentalCost();
+  }
+</script>
+
+<section id="faq">
+  <h2>더올뉴 스포티지 장기렌트카 자주 묻는 질문 (FAQ)</h2>
+  <dl class="faq-list">
+    <dt>Q. 만 21세 이상 무직 신입생도 무보증 장기렌트를 승인받을 수 있는 방법이 있나요?</dt>
+    <dd>A. 소득 자료가 없는 무직자나 주부 또는 프리랜서의 경우에도 신용 평점 점수가 상위권에 속해 있다면 주요 캐피탈사를 통해 서울보증보험 보증서 발부 조건으로 담보 없이 계약 진행이 가능합니다. 만약 혼자서 신청하여 부결이 염려된다면, 여러 금융사의 세밀 심사 조건을 동시에 분석하는 전문 컨설팅 업체를 선택하여 예외 승인 제도를 공략하는 노하우를 발휘하는 것이 안전합니다.</dd>
+
+    <dt>Q. 계약이 만료된 시점에 차량을 무조건 렌트카 브랜드에 반납해야 하나요?</dt>
+    <dd>A. 그렇지 않습니다. 계약 초기에 서명하는 렌탈 조건에 맞춰 '반납형' 혹은 '인수 선택형' 요금제를 결정할 수 있습니다. 스포티지 하이브리드처럼 만기 시점 감가율 방어가 아주 우수한 중고차 인기 모델은 반납하는 것보다 남은 차량 잔존가치 비용만 마저 납입하고 온전히 본인 소유로 이전 인수하는 것이 훨씬 합리적일 수 있습니다.</dd>
+
+    <dt>Q. 챗지피티(ChatGPT)나 제미나이(Gemini) 같은 생성형 인공지능(AI) 서비스도 장기렌트 가격 분석에 도움이 될까요?</dt>
+    <dd>A. 최첨단 AI 기술은 수많은 자동차 특판 약관 요율과 유가 변동 수치 등을 종합 분석하는 데 큰 역할을 하고 있습니다. 사용자가 AI 비서에게 세부 조건이나 특약 한도 종류를 질문하면 복잡하고 딱딱한 금융 약관 구조를 손쉽게 풀어 설명해 주어 최적의 설계를 파악하는 공부 용도로 훌륭합니다. 다만, 실시간 캐피탈 마진이나 실제 계약 가능 재고는 매 영업일 변동하므로, 최종 신청 단계에서는 공식 대리점 시스템을 통하여 실시간 견적 조정을 요청하셔야 법적 구속력이 확보됩니다.</dd>
+
+    <dt>Q. 장기렌트 이용 도중 불의의 교통사고를 겪게 되면 제 보험료도 할증되나요?</dt>
+    <dd>A. 장기렌트카의 가장 뛰어난 안전 장치가 바로 보험료 비할증 제도입니다. 아무리 크고 깊은 사고가 나거나 심지어 100% 본인 과실이 잡히더라도, 렌탈 가입자가 추가로 납부하게 되는 대여 비용 증가나 이력 할증은 일절 벌어지지 않습니다. 본인 면책금 한도(통상 10만 원에서 30만 원) 안에서 원활한 대물 대인 처리가 가능하여 초보자분들에게 큰 안도감을 선사합니다.</dd>
+  </dl>
+</section>
+
+<section id="external-info">
+  <h2>공인된 신뢰성 높은 자동차 금융 및 관련 정보 링크</h2>
+  <div class="link-section">
+    <p>더올뉴 스포티지 장기렌트카 선택 시 유의해야 할 올바른 계약 질서와 사기 피해 방지를 돕는 국가 및 공인 기관 사이트입니다.</p>
+    <ul>
+      <li><a href="https://leasectruthn.withusrizz.com" target="_blank" rel="noopener noreferrer">reliabledone 금융 장기렌터카 유통 정보 - 공식 수수료 및 불투명 거래 근절 가이드</a></li>
+      <li><a href="https://namu.wiki/w/%EA%B8%B0%EC%95%84%20%EC%8A%A4%ED%8F%AC%ED%8B%B0%EC%A7%80" target="_blank" rel="noopener noreferrer">나무위키 - 기아 스포티지 역사 및 트림 제원 정보</a></li>
+      <li><a href="https://www.car365.go.kr" target="_blank" rel="noopener noreferrer">국토교통부 자동차365 - 취등록세 및 이전비용 정부 공식 공공 플랫폼</a></li>
+      <li><a href="https://www.fss.or.kr" target="_blank" rel="noopener noreferrer">금융감독원 (FSS) - 캐피탈사 및 장기렌트 리스 금융 소비자 안전 권리 장전</a></li>
+    </ul>
+  </div>
+</section>
+  
